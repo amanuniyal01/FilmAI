@@ -1,17 +1,22 @@
 import React, { useState, useRef } from "react";
 import { checkValidData } from "../utils/validate";
-import { 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword, 
-  sendEmailVerification 
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendEmailVerification
 } from "firebase/auth";
 import { getFirebaseErrorMessage } from "../utils/FirebaseErrors";
 import { auth } from "../utils/firebase";
 import toast from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { addUser } from "../utils/userSlice";
 
 const Login = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const email = useRef(null);
   const password = useRef(null);
@@ -20,6 +25,17 @@ const Login = () => {
   const ToggleSignUp = () => {
     setIsOpen(!isOpen);
     setErrorMessage(null);
+  };
+
+  const handleGuestLogin = () => {
+    dispatch(
+      addUser({
+        uid: "guestUser",
+        email: "guest@mail.com",
+        displayName: "Guest User",
+      })
+    );
+    navigate("/browser");
   };
 
   const handleButtonClick = async () => {
@@ -50,7 +66,7 @@ const Login = () => {
 
             toast("Please verify your email and sign in again.");
           } catch (err) {
-            
+
             toast.error("Failed to send verification email.");
           }
         })
@@ -73,7 +89,6 @@ const Login = () => {
 
           toast.success("Login successful!");
 
-        
 
         })
         .catch((error) => {
@@ -94,7 +109,7 @@ const Login = () => {
       </div>
 
       <form
-      
+
         onSubmit={(e) => e.preventDefault()}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
         opacity-65 bg-black text-white flex flex-col md:p-15 p-10 md:w-[60%] md:h-[75%] w-[90%] max-w-md rounded-lg shadow-lg"
@@ -141,6 +156,16 @@ const Login = () => {
         >
           {isOpen ? "Sign Up" : "Sign In"}
         </button>
+
+        {!isOpen && (
+          <button
+            type="button"
+            onClick={handleGuestLogin}
+            className="bg-blue-600 hover:bg-blue-700 transition h-12 rounded-md w-full font-semibold"
+          >
+            Continue as Guest User
+          </button>
+        )}
 
         <p className="text-gray-400 md:mt-10 mt-6 text-sm">
           {isOpen ? (
