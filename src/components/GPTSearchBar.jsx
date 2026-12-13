@@ -76,7 +76,7 @@ Dhamaal,Sultan,MAD,Dangal
         "
         onSubmit={(e) => e.preventDefault()}
       >
-        {/* Input */}
+      
         <input
           ref={SearchText}
           className="
@@ -96,7 +96,6 @@ Dhamaal,Sultan,MAD,Dangal
           type="text"
         />
 
-        {/* Search Button */}
         <button
           className="
             bg-red-700 hover:bg-red-800

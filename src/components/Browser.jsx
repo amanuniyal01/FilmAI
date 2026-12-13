@@ -39,7 +39,7 @@ MovieContainer
                 </>
             }
 
-<Footer/>
+            <Footer />
         </div>
     )
 }

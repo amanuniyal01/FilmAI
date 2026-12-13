@@ -41,32 +41,31 @@ const Header = () => {
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        const { uid, email, displayName } = user;
+    const unsubscribe = onAuthStateChanged(auth, (authUser) => {
+      if (authUser) {
+        const { uid, email, displayName } = authUser;
         dispatch(addUser({ uid, email, displayName }));
         navigate("/browser");
-      } else {
+      } else if (user?.uid !== "guestUser") {
         dispatch(removeUser());
         navigate("/");
       }
     });
 
     return () => unsubscribe();
-  }, [dispatch, navigate]);
+  }, [dispatch, navigate, user]);
 
   return (
     <header className="fixed top-0 left-0 w-full bg-gradient-to-b from-black z-50 px-6 py-3">
-      {/* Top Bar */}
+
       <div className="flex  items-center justify-between">
-        {/* Logo */}
+
         <img
           className="h-10 opacity-65 rounded-full md:h-25"
           src="https://help.nflxext.com/helpcenter/OneTrust/oneTrust_production_2026-02-12/consent/87b6a5c0-0104-4e96-a291-092c11350111/019ae4b5-d8fb-7693-90ba-7a61d24a8837/logos/dd6b162f-1a32-456a-9cfe-897231c7763c/4345ea78-053c-46d2-b11e-09adaef973dc/Netflix_Logo_PMS.png"
           alt="FilmAI Logo"
         />
 
-        {/* Hamburger (Mobile Only) */}
         {user && (
           <button
             className="md:hidden text-white text-3xl"
@@ -76,7 +75,6 @@ const Header = () => {
           </button>
         )}
 
-        {/* Desktop Menu */}
         {user && (
           <div className="hidden md:flex items-center gap-4">
             <select
@@ -98,8 +96,8 @@ const Header = () => {
             <button
               onClick={ToggleGptFunction}
               className={`${showGptSearch
-                  ? "bg-red-600 hover:bg-red-700"
-                  : "bg-blue-600 hover:bg-blue-700"
+                ? "bg-red-600 hover:bg-red-700"
+                : "bg-blue-600 hover:bg-blue-700"
                 } text-white font-semibold px-4 py-2 rounded-lg shadow-lg`}
             >
               {showGptSearch
@@ -123,7 +121,6 @@ const Header = () => {
         )}
       </div>
 
-      {/* Mobile Menu */}
       {user && menuOpen && (
         <div className="md:hidden mt-4 flex flex-col gap-3 bg-black/90 p-4 rounded-xl">
           <select
@@ -140,12 +137,12 @@ const Header = () => {
               </option>
             ))}
           </select>
-          
+
           <button
             onClick={ToggleGptFunction}
             className={`${showGptSearch
-                ? "bg-red-600 hover:bg-red-700"
-                : "bg-blue-600 hover:bg-blue-700"
+              ? "bg-red-600 hover:bg-red-700"
+              : "bg-blue-600 hover:bg-blue-700"
               } text-white px-4 py-2 rounded-lg`}
           >
             {showGptSearch
